@@ -1,6 +1,6 @@
 # Source check – test case Li-ion cells (HS 850760 / CN 85076000 / PRODCOM 27202300)
 
-Run: 2026-12-18 11:13 UTC
+Run: 2026-12-18 11:20 UTC
 
 | | Source | Level | HTTP | Returned | Note |
 |---|---|---|---|---|---|
