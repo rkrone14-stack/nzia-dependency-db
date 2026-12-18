@@ -112,6 +112,35 @@ for fp, items in [("Alkaline electrolysers (AEL)", [("Stacks", 43), ("Separators
         VALUE.append((9, "Hydrogen technologies", fp, comp, v))
 
 
+SHARE_KEYS = {
+ "Solar PV systems": "pv_systems", "PV modules + PV cells or equivalent": "pv_modules_cells", "PV inverters": "pv_inverters",
+ "PV wafers or equivalent": "pv_wafers", "Solar thermal systems": "solar_thermal",
+ "Onshore wind turbines; Offshore wind turbines": "wind_turbines", "Towers": "wind_towers",
+ "Permanent magnets of wind turbines": "wind_magnets", "Battery packs; Battery modules; Battery cells": "li_ion_batteries",
+ "Separators": "battery_separators", "Anode active materials": "anode_active_materials", "Pumped hydro storage": "hydro_turbines",
+ "Heat pumps": "heat_pumps", "Onshore substations; Offshore substations": "substations",
+ "Cables and lines for transmission/distribution and grid connection + electrical conductors": "hv_cables",
+ "Power transformers": "power_transformers", "Switchgears; Electric cabinets; Busbar systems": "switchgear",
+ "Circuit breakers": "circuit_breakers", "Insulators": "insulators", "Disconnectors": "disconnectors",
+ "Centrifuges": "centrifuges", "Hydro turbine systems": "hydro_turbines",
+ "Hydro turbine runners + distributors with guide vanes": "hydro_turbine_parts",
+ "Industrial induction heaters/furnaces": "induction_furnaces",
+ "Graphite or carbon electrodes for electric furnaces": "graphite_electrodes",
+}
+CODE_KEYS = {
+ "PV modules; PV cells": "pv_modules_cells", "PV inverters": "pv_inverters", "Solar thermal systems": "solar_thermal",
+ "Onshore wind turbines; Offshore wind turbines": "wind_turbines", "Battery packs; Battery modules; Battery cells": "li_ion_batteries",
+ "Separators": "battery_separators", "Pumped hydro storage; Hydro turbine systems": "hydro_turbines", "Heat pumps": "heat_pumps",
+ "Onshore substations; Offshore substations": "substations", "Cables and lines; electrical conductors": "hv_cables",
+ "Power transformers": "power_transformers", "Switchgears; Electric cabinets; Busbar systems": "switchgear",
+ "Circuit breakers": "circuit_breakers", "Disconnectors": "disconnectors", "Insulators": "insulators",
+ "Centrifuges": "centrifuges", "Hydro turbine runners; Distributors with guide vanes": "hydro_turbine_parts",
+ "Industrial induction heaters/furnaces": "induction_furnaces",
+ "Graphite or carbon electrodes for electric furnaces": "graphite_electrodes",
+ "PV wafers or equivalent": "pv_wafers", "Towers": "wind_towers",
+}
+
+
 def cc(x):
     return ("", "") if x is None else x
 
@@ -120,11 +149,11 @@ def main():
     rows = []
     for sub, item, t1, t2, t3, allp, method in SHARES:
         (c1, s1), (c2, s2), (c3, s3) = cc(t1), cc(t2), cc(t3)
-        rows.append(dict(year=2023, sub_category=sub, item=item, top1_country=c1, top1_share_pct=s1,
+        rows.append(dict(item_key=SHARE_KEYS[item], year=2023, sub_category=sub, item=item, top1_country=c1, top1_share_pct=s1,
                          top2_country=c2, top2_share_pct=s2, top3_country=c3, top3_share_pct=s3,
                          share_all_third_countries_pct=allp, method=method, source=SRC + ", Tables 1-2, pp. 3-8"))
     write("c9034_supply_shares.csv", rows)
-    write("c9034_codes.csv", [dict(sub_category=s, item=i, cn_codes=cn, prodcom_codes=pc, taric_codes=ta,
+    write("c9034_codes.csv", [dict(item_key=CODE_KEYS[i], sub_category=s, item=i, cn_codes=cn, prodcom_codes=pc, taric_codes=ta,
                                    source=SRC + (", Table 4, p. 20" if ta else ", Table 3, pp. 17-19"))
                               for s, i, cn, pc, ta in CODES])
     write("c9034_value_shares.csv", [dict(table=t, sub_category=s, final_product=f, component=c, value_share_pct=v,

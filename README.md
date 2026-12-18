@@ -15,7 +15,7 @@ Quantitative data framework for supply-chain dependency risks of the 19 net-zero
 
 | Folder | Content |
 |---|---|
-| `fetch/` | One retrieval script per source; `check_sources.py` tests all sources |
+| `fetch/` | One retrieval script per source (`comext.py`, `prodcom.py`, …); `check_sources.py` tests all sources |
 | `curated/` | Hand-curated parameters with provenance |
 | `db/` | Database build (DuckDB) and indicators |
 | `data/raw`, `data/processed` | Filtered extracts (small); large bulk files are not committed |
@@ -23,6 +23,10 @@ Quantitative data framework for supply-chain dependency risks of the 19 net-zero
 
 ## Automation
 
-GitHub Actions: `Check data sources` runs on demand and monthly; the report lands in `reports/source_check.md`.
+GitHub Actions:
+- `Fetch data and build database` (monthly, 4th day, and on demand): fetches Comext and Prodcom for all codes in `curated/c9034_codes.csv`, writes `data/processed/`, builds `db/nzia.duckdb` (downloadable as run artifact) and recomputes the Commission's supply shares (`reports/validation_c9034.md`).
+- `Check data sources` (monthly, 3rd day, and on demand): tests every planned source; report in `reports/source_check.md`.
+
+Run locally: `pip install -r requirements.txt && python fetch/prodcom.py && python fetch/comext.py && python db/build_db.py`
 
 Optional secrets: `EMBER_API_KEY`, later `COMTRADE_API_KEY`, `CENSUS_API_KEY`.
