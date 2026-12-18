@@ -51,7 +51,8 @@ def main() -> None:
 
     CREATE OR REPLACE VIEW production AS
       SELECT ip.item_key, CAST(p.year AS INT) AS year, SUM(TRY_CAST(p.value AS DOUBLE)) AS prod_eur,
-             COUNT(TRY_CAST(p.value AS DOUBLE)) AS n_codes_with_value
+             COUNT(TRY_CAST(p.value AS DOUBLE)) AS n_codes_with_value,
+             bool_or(TRY_CAST(p.value AS DOUBLE) % 10000000 = 0) AS est_rounded
       FROM prodcom p JOIN item_pc ip ON CAST(ip.pc AS VARCHAR) = CAST(p.prodcom AS VARCHAR)
       WHERE p.indicator = 'PRODVAL' GROUP BY ALL;
 
@@ -70,7 +71,13 @@ def main() -> None:
              100 * e.imp_extra / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) AS share_all_third_pct,
              s1.partner AS top1, 100 * s1.eur / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) AS top1_pct,
              s2.partner AS top2, 100 * s2.eur / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) AS top2_pct,
-             s3.partner AS top3, 100 * s3.eur / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) AS top3_pct
+             s3.partner AS top3, 100 * s3.eur / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) AS top3_pct,
+             CASE WHEN p.prod_eur IS NULL THEN 'no production value'
+                  WHEN p.prod_eur + e.imp_extra - e.exp_extra <= 0
+                    OR e.imp_extra / NULLIF(p.prod_eur + e.imp_extra - e.exp_extra, 0) > 1
+                    THEN 'implausible: exports exceed production (re-exports?)'
+                  WHEN p.est_rounded THEN 'production partly estimated by Eurostat (rounded values)'
+                  ELSE '' END AS quality_flag
       FROM extra e
       LEFT JOIN production p USING (item_key, year)
       LEFT JOIN n_pc n USING (item_key)
