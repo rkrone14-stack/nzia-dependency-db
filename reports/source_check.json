@@ -1,0 +1,142 @@
+[
+  {
+    "source": "Eurostat Comext/Prodcom – dataset list",
+    "level": "EU primary",
+    "ok": true,
+    "status": "200",
+    "size": "11 datasets",
+    "note": "found: DS-045409, DS-059358",
+    "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/all",
+    "extra": []
+  },
+  {
+    "source": "Eurostat Comext DS-045409 – EU imports CN 85076000 from China",
+    "level": "EU primary",
+    "ok": true,
+    "status": "200",
+    "size": "7 years (2019–2025)",
+    "note": "reporter=EU; 2025: 25.6 bn EUR",
+    "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&reporter=EU&partner=CN&product=85076000&flow=1&indicators=VALUE_IN_EUROS&freq=A&sinceTimePeriod=2019",
+    "extra": []
+  },
+  {
+    "source": "Eurostat Prodcom DS-059358 – EU sold production PRODCOM 27202300",
+    "level": "EU primary",
+    "ok": true,
+    "status": "200",
+    "size": "16 years with data",
+    "note": "latest year with a value: 2018 (1.7 bn EUR); later years empty (confidential) – gap to fill from capacity data",
+    "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-059358?format=JSON&lang=en&reporter=EU27_2020&product=27202300&freq=A&indicators=PRODVAL",
+    "extra": []
+  },
+  {
+    "source": "Eurostat main API – electricity capacity (nrg_inf_epcrw)",
+    "level": "EU primary",
+    "ok": true,
+    "status": "200",
+    "size": "195 values",
+    "note": "",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?format=JSON&lang=en&geo=EU27_2020&sinceTimePeriod=2019",
+    "extra": []
+  },
+  {
+    "source": "Eurostat files API – inventory incl. codelist mappings",
+    "level": "EU primary",
+    "ok": true,
+    "status": "200",
+    "size": "4,617,379 bytes",
+    "note": "bulk files and code lists retrievable machine-to-machine",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/files/inventory?type=data",
+    "extra": []
+  },
+  {
+    "source": "EUR-Lex – Implementing Regulation (EU) 2025/1178 (NZIA components)",
+    "level": "EU primary (curated)",
+    "ok": false,
+    "status": "202",
+    "size": "0 bytes",
+    "note": "EUR-Lex answers scripts with a bot challenge (HTTP 202, empty) – treat as curated input: download annex once, store in curated/",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R1178",
+    "extra": []
+  },
+  {
+    "source": "UN Comtrade – China exports HS 850760 by partner (public preview)",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "203 rows",
+    "note": "preview endpoint (no key, max 500 rows); full API needs free key",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=156&period=2023&cmdCode=850760&flowCode=X",
+    "extra": []
+  },
+  {
+    "source": "CEPII BACI – global trade HS6 (bulk zip)",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "7 download links",
+    "note": "latest: BACI_HS96_V202601.zip (HTTP 200, 2.38 GB)",
+    "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+    "extra": []
+  },
+  {
+    "source": "US Census – US imports HS 850760 by country (HTS detail)",
+    "level": "gap filler",
+    "ok": false,
+    "status": "302",
+    "size": "",
+    "note": "API reachable, but requires a free API key (secret CENSUS_API_KEY)",
+    "url": "https://api.census.gov/data/timeseries/intltrade/imports/hs?get=CTY_CODE,CTY_NAME,GEN_VAL_MO&COMM_LVL=HS6&I_COMMODITY=850760&time=2023-12",
+    "extra": []
+  },
+  {
+    "source": "OECD SDMX – dataflows (ICIO/TiVA, export restrictions)",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "1576 dataflows",
+    "note": "DSD_ICIO_GHG_EXPD@DF_ICIO_GHG_EXPD_2023, DSD_ICIO_GHG_EXPD_2025, DSD_ICIO_GHG_EXPD_2025@DF_ICIO_GHG_EXPD_2025, DSD_ICIO_GHG_MAIN@DF_ICIO_GHG_MAIN_2023, DSD_ICIO_GHG_MAIN_2025, DSD_ICIO_GHG_MAIN_2025@DF_ICIO_GHG_MAIN_2025, DSD_ICIO_GHG_ORGN@DF_ICIO_GHG_ORGN_2023, DSD_ICIO_GHG_ORGN_2025",
+    "url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+    "extra": []
+  },
+  {
+    "source": "USGS Mineral Commodity Summaries – data release (ScienceBase)",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "5 items",
+    "note": "Mineral Commodity Summaries 2026 Data Release; Mineral Commodity Summaries 2025 - NICKEL Data Release; Mineral Commodity Summaries 2023 - WOLLASTONITE Data Release",
+    "url": "https://www.sciencebase.gov/catalog/items?q=%22Mineral+Commodity+Summaries%22+data+release&format=json&max=5&fields=title,dates",
+    "extra": []
+  },
+  {
+    "source": "IRENA IRENASTAT – capacity statistics (PxWeb API)",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "3 folders/tables",
+    "note": "Finance, Heat Generation, Power Capacity and Generation",
+    "url": "https://pxweb.irena.org/api/v1/en/IRENASTAT",
+    "extra": []
+  },
+  {
+    "source": "Ember – electricity data API",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "",
+    "note": "reachable; data calls need free API key (no key set)",
+    "url": "https://api.ember-energy.org/",
+    "extra": []
+  },
+  {
+    "source": "EXIOBASE (MRIO) via Zenodo API",
+    "level": "gap filler",
+    "ok": true,
+    "status": "200",
+    "size": "5 records",
+    "note": "EXIOBASE 3; A concordance matrix between EXIOBASE (v3.9.6; v3.10.2, v3.1…",
+    "url": "https://zenodo.org/api/records?q=title%3AEXIOBASE&size=5&sort=mostrecent",
+    "extra": []
+  }
+]

@@ -1,0 +1,36 @@
+name: Check data sources
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 3 * *"   # monthly, 3rd day, 05:17 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Query every source once (test case Li-ion cells)
+        env:
+          EMBER_API_KEY: ${{ secrets.EMBER_API_KEY }}
+        run: python fetch/check_sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-check
+          path: reports/
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/source_check.md reports/source_check.json
+          git diff --cached --quiet || git commit -m "Update source check report"
+          git push
